@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2024.2 (64-bit)
+# SW Build 5239630 on Fri Nov 08 22:34:34 MST 2024
+# IP Build 5239520 on Sun Nov 10 16:12:51 MST 2024
+# SharedData Build 5239561 on Fri Nov 08 14:39:27 MST 2024
+# Start of session at: Sat Sep 20 22:31:30 2025
+# Process ID         : 198691
+# Current directory  : /home/anuragh-haridas/Projects/UART_PSM/UART_PSM.runs/design_1_microblaze_0_axi_intc_0_synth_1
+# Command line       : vivado -log design_1_microblaze_0_axi_intc_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_microblaze_0_axi_intc_0.tcl
+# Log file           : /home/anuragh-haridas/Projects/UART_PSM/UART_PSM.runs/design_1_microblaze_0_axi_intc_0_synth_1/design_1_microblaze_0_axi_intc_0.vds
+# Journal file       : /home/anuragh-haridas/Projects/UART_PSM/UART_PSM.runs/design_1_microblaze_0_axi_intc_0_synth_1/vivado.jou
+# Running On         : anuragh-haridas-LOQ-15IRX9
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.1 LTS
+# Processor Detail   : 13th Gen Intel(R) Core(TM) i7-13650HX
+# CPU Frequency      : 3799.888 MHz
+# CPU Physical cores : 14
+# CPU Logical cores  : 20
+# Host memory        : 16459 MB
+# Swap memory        : 4294 MB
+# Total Virtual      : 20754 MB
+# Available Virtual  : 13636 MB
+#-----------------------------------------------------------
+source design_1_microblaze_0_axi_intc_0.tcl -notrace
