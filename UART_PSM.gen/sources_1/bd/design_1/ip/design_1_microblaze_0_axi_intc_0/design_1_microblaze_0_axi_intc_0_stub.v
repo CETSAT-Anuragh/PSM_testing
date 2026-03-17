@@ -4,8 +4,8 @@
 // Tool Version: Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
 // Date        : Sat Sep 20 22:32:07 2025
 // Host        : anuragh-haridas-LOQ-15IRX9 running 64-bit Ubuntu 24.04.1 LTS
-// Command     : write_verilog -force -mode synth_stub
-//               /home/anuragh-haridas/Projects/UART_PSM/UART_PSM.gen/sources_1/bd/design_1/ip/design_1_microblaze_0_axi_intc_0/design_1_microblaze_0_axi_intc_0_stub.v
+// Command     : write_verilog -force -mode synth_stub -rename_top design_1_microblaze_0_axi_intc_0 -prefix
+//               design_1_microblaze_0_axi_intc_0_ design_1_microblaze_0_axi_intc_0_stub.v
 // Design      : design_1_microblaze_0_axi_intc_0
 // Purpose     : Stub declaration of top-level module interface
 // Device      : xc7a35tcpg236-1

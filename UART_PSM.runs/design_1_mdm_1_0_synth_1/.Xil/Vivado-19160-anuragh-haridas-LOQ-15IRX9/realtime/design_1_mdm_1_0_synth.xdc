@@ -1,0 +1,26 @@
+set_property SRC_FILE_INFO {cfile:/home/anuragh-haridas/Projects/UART_PSM/UART_PSM.runs/design_1_mdm_1_0_synth_1/dont_touch.xdc rfile:../../../dont_touch.xdc id:1} [current_design]
+set_property SRC_FILE_INFO {cfile:/home/anuragh-haridas/Projects/UART_PSM/UART_PSM.gen/sources_1/bd/design_1/ip/design_1_mdm_1_0/design_1_mdm_1_0.xdc rfile:../../../../../UART_PSM.gen/sources_1/bd/design_1/ip/design_1_mdm_1_0/design_1_mdm_1_0.xdc id:2 order:LATE scoped_inst:U0} [current_design]
+set_property src_info {type:XDC file:1 line:9 export:INPUT save:INPUT read:READ} [current_design]
+set_property KEEP_HIERARCHY SOFT [get_cells U0]
+current_instance U0
+set_property src_info {type:SCOPED_XDC file:2 line:2 export:INPUT save:INPUT read:READ} [current_design]
+create_clock -period 33.333 -name U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK [get_pins Use*.BSCAN*/*/DRCK]
+set_property src_info {type:SCOPED_XDC file:2 line:3 export:INPUT save:INPUT read:READ} [current_design]
+create_clock -period 33.333 -name U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE [get_pins Use*.BSCAN*/*/UPDATE]
+current_instance
+set_property src_info {type:SCOPED_XDC file:2 line:4 export:INPUT save:INPUT read:READ} [current_design]
+set_clock_groups -asynchronous -group [get_clocks U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK]
+set_property src_info {type:SCOPED_XDC file:2 line:5 export:INPUT save:INPUT read:READ} [current_design]
+set_clock_groups -asynchronous -group [get_clocks U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE]
+current_instance U0
+set_property src_info {type:SCOPED_XDC file:2 line:6 export:INPUT save:INPUT read:READ} [current_design]
+set_false_path -through [get_pins Use*.BSCAN*/*/CAPTURE]
+set_property src_info {type:SCOPED_XDC file:2 line:7 export:INPUT save:INPUT read:READ} [current_design]
+set_false_path -through [get_pins Use*.BSCAN*/*/SEL]
+set_property src_info {type:SCOPED_XDC file:2 line:8 export:INPUT save:INPUT read:READ} [current_design]
+set_false_path -through [get_pins Use*.BSCAN*/*/SHIFT]
+set_property src_info {type:SCOPED_XDC file:2 line:9 export:INPUT save:INPUT read:READ} [current_design]
+set_false_path -through [get_pins Use*.BSCAN*/*/TDI]
+current_instance
+set_property src_info {type:SCOPED_XDC file:2 line:10 export:INPUT save:INPUT read:READ} [current_design]
+set_clock_groups -logically_exclusive -group [get_clocks U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/DRCK] -group [get_clocks U0/Use_E2.BSCAN_I/Use_E2.BSCANE2_I/UPDATE]

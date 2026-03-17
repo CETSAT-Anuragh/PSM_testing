@@ -4,8 +4,8 @@
 -- Tool Version: Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
 -- Date        : Sat Sep 20 22:32:07 2025
 -- Host        : anuragh-haridas-LOQ-15IRX9 running 64-bit Ubuntu 24.04.1 LTS
--- Command     : write_vhdl -force -mode funcsim
---               /home/anuragh-haridas/Projects/UART_PSM/UART_PSM.gen/sources_1/bd/design_1/ip/design_1_microblaze_0_axi_intc_0/design_1_microblaze_0_axi_intc_0_sim_netlist.vhdl
+-- Command     : write_vhdl -force -mode funcsim -rename_top design_1_microblaze_0_axi_intc_0 -prefix
+--               design_1_microblaze_0_axi_intc_0_ design_1_microblaze_0_axi_intc_0_sim_netlist.vhdl
 -- Design      : design_1_microblaze_0_axi_intc_0
 -- Purpose     : This VHDL netlist is a functional simulation representation of the design and should not be modified or
 --               synthesized. This netlist cannot be used for SDF annotated simulation.
@@ -68,8 +68,6 @@ entity design_1_microblaze_0_axi_intc_0_address_decoder is
     \CIE_GEN.CIE_BIT_GEN[0].cie_reg[0]\ : in STD_LOGIC;
     Bus_RNW_reg_reg_5 : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_microblaze_0_axi_intc_0_address_decoder : entity is "address_decoder";
 end design_1_microblaze_0_axi_intc_0_address_decoder;
 
 architecture STRUCTURE of design_1_microblaze_0_axi_intc_0_address_decoder is
@@ -1316,8 +1314,6 @@ entity design_1_microblaze_0_axi_intc_0_shared_ram_ivar is
     \ram_i[0].Doutb_reg[0]_0\ : in STD_LOGIC_VECTOR ( 3 downto 0 );
     ivar_index_axi_clk : in STD_LOGIC_VECTOR ( 1 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_microblaze_0_axi_intc_0_shared_ram_ivar : entity is "shared_ram_ivar";
 end design_1_microblaze_0_axi_intc_0_shared_ram_ivar;
 
 architecture STRUCTURE of design_1_microblaze_0_axi_intc_0_shared_ram_ivar is
@@ -2917,8 +2913,6 @@ entity design_1_microblaze_0_axi_intc_0_intc_core is
     bus2ip_wrce : in STD_LOGIC_VECTOR ( 1 downto 0 );
     intr : in STD_LOGIC_VECTOR ( 1 downto 0 )
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_microblaze_0_axi_intc_0_intc_core : entity is "intc_core";
 end design_1_microblaze_0_axi_intc_0_intc_core;
 
 architecture STRUCTURE of design_1_microblaze_0_axi_intc_0_intc_core is
@@ -3818,8 +3812,6 @@ entity design_1_microblaze_0_axi_intc_0_slave_attachment is
     p_0_in3_in : in STD_LOGIC;
     \CIE_GEN.CIE_BIT_GEN[0].cie_reg[0]\ : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_microblaze_0_axi_intc_0_slave_attachment : entity is "slave_attachment";
 end design_1_microblaze_0_axi_intc_0_slave_attachment;
 
 architecture STRUCTURE of design_1_microblaze_0_axi_intc_0_slave_attachment is
@@ -5032,8 +5024,6 @@ entity design_1_microblaze_0_axi_intc_0_axi_lite_ipif is
     p_0_in3_in : in STD_LOGIC;
     \CIE_GEN.CIE_BIT_GEN[0].cie_reg[0]\ : in STD_LOGIC
   );
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_microblaze_0_axi_intc_0_axi_lite_ipif : entity is "axi_lite_ipif";
 end design_1_microblaze_0_axi_intc_0_axi_lite_ipif;
 
 architecture STRUCTURE of design_1_microblaze_0_axi_intc_0_axi_lite_ipif is
@@ -5190,8 +5180,6 @@ entity design_1_microblaze_0_axi_intc_0_axi_intc is
   attribute C_S_AXI_ADDR_WIDTH of design_1_microblaze_0_axi_intc_0_axi_intc : entity is 9;
   attribute C_S_AXI_DATA_WIDTH : integer;
   attribute C_S_AXI_DATA_WIDTH of design_1_microblaze_0_axi_intc_0_axi_intc : entity is 32;
-  attribute ORIG_REF_NAME : string;
-  attribute ORIG_REF_NAME of design_1_microblaze_0_axi_intc_0_axi_intc : entity is "axi_intc";
   attribute hdl : string;
   attribute hdl of design_1_microblaze_0_axi_intc_0_axi_intc : entity is "VHDL";
   attribute imp_netlist : string;

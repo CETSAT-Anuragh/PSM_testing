@@ -2,7 +2,7 @@
 // Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
-// Date        : Sat Sep 20 22:32:04 2025
+// Date        : Tue Mar 17 13:29:02 2026
 // Host        : anuragh-haridas-LOQ-15IRX9 running 64-bit Ubuntu 24.04.1 LTS
 // Command     : write_verilog -force -mode funcsim
 //               /home/anuragh-haridas/Projects/UART_PSM/UART_PSM.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_1_0/design_1_clk_wiz_1_0_sim_netlist.v
@@ -18,19 +18,23 @@ module design_1_clk_wiz_1_0
    (clk_out1,
     reset,
     locked,
-    clk_in1);
+    clk_in1_p,
+    clk_in1_n);
   output clk_out1;
   input reset;
   output locked;
-  input clk_in1;
+  input clk_in1_p;
+  input clk_in1_n;
 
-  (* IBUF_LOW_PWR *) (* RTL_KEEP = "yes" *) wire clk_in1;
+  (* DIFF_TERM = 0 *) (* IBUF_LOW_PWR *) wire clk_in1_n;
+  (* DIFF_TERM = 0 *) (* IBUF_LOW_PWR *) wire clk_in1_p;
   wire clk_out1;
   wire locked;
-  (* RTL_KEEP = "yes" *) wire reset;
+  wire reset;
 
   design_1_clk_wiz_1_0_clk_wiz inst
-       (.clk_in1(clk_in1),
+       (.clk_in1_n(clk_in1_n),
+        .clk_in1_p(clk_in1_p),
         .clk_out1(clk_out1),
         .locked(locked),
         .reset(reset));
@@ -40,14 +44,17 @@ module design_1_clk_wiz_1_0_clk_wiz
    (clk_out1,
     reset,
     locked,
-    clk_in1);
+    clk_in1_p,
+    clk_in1_n);
   output clk_out1;
   input reset;
   output locked;
-  input clk_in1;
+  input clk_in1_p;
+  input clk_in1_n;
 
-  wire clk_in1;
   wire clk_in1_design_1_clk_wiz_1_0;
+  wire clk_in1_n;
+  wire clk_in1_p;
   wire clk_out1;
   wire clk_out1_design_1_clk_wiz_1_0;
   wire clkfbout_buf_design_1_clk_wiz_1_0;
@@ -79,10 +86,11 @@ module design_1_clk_wiz_1_0_clk_wiz
   (* CAPACITANCE = "DONT_CARE" *) 
   (* IBUF_DELAY_VALUE = "0" *) 
   (* IFD_DELAY_VALUE = "AUTO" *) 
-  IBUF #(
+  IBUFDS #(
     .IOSTANDARD("DEFAULT")) 
-    clkin1_ibufg
-       (.I(clk_in1),
+    clkin1_ibufgds
+       (.I(clk_in1_p),
+        .IB(clk_in1_n),
         .O(clk_in1_design_1_clk_wiz_1_0));
   (* BOX_TYPE = "PRIMITIVE" *) 
   BUFG clkout1_buf

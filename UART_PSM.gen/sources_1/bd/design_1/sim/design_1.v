@@ -2,7 +2,7 @@
 //Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
-//Date        : Sat Sep 20 22:31:24 2025
+//Date        : Tue Mar 17 13:27:57 2026
 //Host        : anuragh-haridas-LOQ-15IRX9 running 64-bit Ubuntu 24.04.1 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -10,43 +10,47 @@
 //--------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=20,numReposBlks=14,numNonXlnxBlks=0,numHierBlks=6,maxHierDepth=1,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=2,da_board_cnt=4,da_mb_cnt=2,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
+(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=20,numReposBlks=14,numNonXlnxBlks=0,numHierBlks=6,maxHierDepth=1,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=3,da_board_cnt=6,da_mb_cnt=4,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
 module design_1
-   (reset,
+   (diff_clock_rtl_clk_n,
+    diff_clock_rtl_clk_p,
+    reset,
     rx,
-    sys_clock,
     tx,
     usb_uart_rxd,
     usb_uart_txd);
+  (* X_INTERFACE_INFO = "xilinx.com:interface:diff_clock:1.0 diff_clock_rtl CLK_N" *) (* X_INTERFACE_MODE = "Slave" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME diff_clock_rtl, CAN_DEBUG false, FREQ_HZ 100000000" *) input diff_clock_rtl_clk_n;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:diff_clock:1.0 diff_clock_rtl CLK_P" *) input diff_clock_rtl_clk_p;
   (* X_INTERFACE_INFO = "xilinx.com:signal:reset:1.0 RST.RESET RST" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME RST.RESET, INSERT_VIP 0, POLARITY ACTIVE_HIGH" *) input reset;
   input rx;
-  (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 CLK.SYS_CLOCK CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME CLK.SYS_CLOCK, CLK_DOMAIN design_1_sys_clock, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, INSERT_VIP 0, PHASE 0.0" *) input sys_clock;
   output tx;
   (* X_INTERFACE_INFO = "xilinx.com:interface:uart:1.0 usb_uart RxD" *) (* X_INTERFACE_MODE = "Master" *) input usb_uart_rxd;
   (* X_INTERFACE_INFO = "xilinx.com:interface:uart:1.0 usb_uart TxD" *) output usb_uart_txd;
 
   wire clk_wiz_1_locked;
+  wire diff_clock_rtl_clk_n;
+  wire diff_clock_rtl_clk_p;
   wire mdm_1_debug_sys_rst;
   wire microblaze_0_Clk;
-  wire [31:0]microblaze_0_axi_dp_ARADDR;
-  wire [2:0]microblaze_0_axi_dp_ARPROT;
-  wire [0:0]microblaze_0_axi_dp_ARREADY;
-  wire microblaze_0_axi_dp_ARVALID;
-  wire [31:0]microblaze_0_axi_dp_AWADDR;
-  wire [2:0]microblaze_0_axi_dp_AWPROT;
-  wire [0:0]microblaze_0_axi_dp_AWREADY;
-  wire microblaze_0_axi_dp_AWVALID;
-  wire microblaze_0_axi_dp_BREADY;
-  wire [1:0]microblaze_0_axi_dp_BRESP;
-  wire [0:0]microblaze_0_axi_dp_BVALID;
-  wire [31:0]microblaze_0_axi_dp_RDATA;
-  wire microblaze_0_axi_dp_RREADY;
-  wire [1:0]microblaze_0_axi_dp_RRESP;
-  wire [0:0]microblaze_0_axi_dp_RVALID;
-  wire [31:0]microblaze_0_axi_dp_WDATA;
-  wire [0:0]microblaze_0_axi_dp_WREADY;
-  wire [3:0]microblaze_0_axi_dp_WSTRB;
-  wire microblaze_0_axi_dp_WVALID;
+  wire [31:0]microblaze_0_M_AXI_DP_ARADDR;
+  wire [2:0]microblaze_0_M_AXI_DP_ARPROT;
+  wire microblaze_0_M_AXI_DP_ARREADY;
+  wire microblaze_0_M_AXI_DP_ARVALID;
+  wire [31:0]microblaze_0_M_AXI_DP_AWADDR;
+  wire [2:0]microblaze_0_M_AXI_DP_AWPROT;
+  wire microblaze_0_M_AXI_DP_AWREADY;
+  wire microblaze_0_M_AXI_DP_AWVALID;
+  wire microblaze_0_M_AXI_DP_BREADY;
+  wire [1:0]microblaze_0_M_AXI_DP_BRESP;
+  wire microblaze_0_M_AXI_DP_BVALID;
+  wire [31:0]microblaze_0_M_AXI_DP_RDATA;
+  wire microblaze_0_M_AXI_DP_RREADY;
+  wire [1:0]microblaze_0_M_AXI_DP_RRESP;
+  wire microblaze_0_M_AXI_DP_RVALID;
+  wire [31:0]microblaze_0_M_AXI_DP_WDATA;
+  wire microblaze_0_M_AXI_DP_WREADY;
+  wire [3:0]microblaze_0_M_AXI_DP_WSTRB;
+  wire microblaze_0_M_AXI_DP_WVALID;
   wire [31:0]microblaze_0_axi_periph_M01_AXI_ARADDR;
   wire microblaze_0_axi_periph_M01_AXI_ARREADY;
   wire microblaze_0_axi_periph_M01_AXI_ARVALID;
@@ -126,16 +130,12 @@ module design_1
   wire microblaze_0_intc_axi_WREADY;
   wire [3:0]microblaze_0_intc_axi_WSTRB;
   wire microblaze_0_intc_axi_WVALID;
-  wire [0:1]microblaze_0_interrupt_ACK;
-  wire [31:0]microblaze_0_interrupt_ADDRESS;
-  wire microblaze_0_interrupt_INTERRUPT;
   wire [1:0]microblaze_0_intr;
   wire reset;
   wire [0:0]rst_clk_wiz_1_100M_bus_struct_reset;
   wire rst_clk_wiz_1_100M_mb_reset;
   wire [0:0]rst_clk_wiz_1_100M_peripheral_aresetn;
   wire rx;
-  wire sys_clock;
   wire tx;
   wire usb_uart_rxd;
   wire usb_uart_txd;
@@ -185,7 +185,8 @@ module design_1
         .s_axi_wvalid(microblaze_0_axi_periph_M02_AXI_WVALID),
         .tx(tx));
   design_1_clk_wiz_1_0 clk_wiz_1
-       (.clk_in1(sys_clock),
+       (.clk_in1_n(diff_clock_rtl_clk_n),
+        .clk_in1_p(diff_clock_rtl_clk_p),
         .clk_out1(microblaze_0_Clk),
         .locked(clk_wiz_1_locked),
         .reset(reset));
@@ -202,7 +203,7 @@ module design_1
         .Debug_SYS_Rst(mdm_1_debug_sys_rst));
   (* BMM_INFO_PROCESSOR = "microblaze-le > design_1 microblaze_0_local_memory/dlmb_bram_if_cntlr" *) 
   (* KEEP_HIERARCHY = "yes" *) 
-  design_1_microblaze_0_0 microblaze_0
+  design_1_microblaze_0_1 microblaze_0
        (.Byte_Enable(microblaze_0_dlmb_1_BE),
         .Clk(microblaze_0_Clk),
         .DCE(microblaze_0_dlmb_1_CE),
@@ -230,36 +231,33 @@ module design_1
         .I_AS(microblaze_0_ilmb_1_ADDRSTROBE),
         .Instr(microblaze_0_ilmb_1_READDBUS),
         .Instr_Addr(microblaze_0_ilmb_1_ABUS),
-        .Interrupt(microblaze_0_interrupt_INTERRUPT),
-        .Interrupt_Ack(microblaze_0_interrupt_ACK),
-        .Interrupt_Address({microblaze_0_interrupt_ADDRESS[31],microblaze_0_interrupt_ADDRESS[30],microblaze_0_interrupt_ADDRESS[29],microblaze_0_interrupt_ADDRESS[28],microblaze_0_interrupt_ADDRESS[27],microblaze_0_interrupt_ADDRESS[26],microblaze_0_interrupt_ADDRESS[25],microblaze_0_interrupt_ADDRESS[24],microblaze_0_interrupt_ADDRESS[23],microblaze_0_interrupt_ADDRESS[22],microblaze_0_interrupt_ADDRESS[21],microblaze_0_interrupt_ADDRESS[20],microblaze_0_interrupt_ADDRESS[19],microblaze_0_interrupt_ADDRESS[18],microblaze_0_interrupt_ADDRESS[17],microblaze_0_interrupt_ADDRESS[16],microblaze_0_interrupt_ADDRESS[15],microblaze_0_interrupt_ADDRESS[14],microblaze_0_interrupt_ADDRESS[13],microblaze_0_interrupt_ADDRESS[12],microblaze_0_interrupt_ADDRESS[11],microblaze_0_interrupt_ADDRESS[10],microblaze_0_interrupt_ADDRESS[9],microblaze_0_interrupt_ADDRESS[8],microblaze_0_interrupt_ADDRESS[7],microblaze_0_interrupt_ADDRESS[6],microblaze_0_interrupt_ADDRESS[5],microblaze_0_interrupt_ADDRESS[4],microblaze_0_interrupt_ADDRESS[3],microblaze_0_interrupt_ADDRESS[2],microblaze_0_interrupt_ADDRESS[1],microblaze_0_interrupt_ADDRESS[0]}),
-        .M_AXI_DP_ARADDR(microblaze_0_axi_dp_ARADDR),
-        .M_AXI_DP_ARPROT(microblaze_0_axi_dp_ARPROT),
-        .M_AXI_DP_ARREADY(microblaze_0_axi_dp_ARREADY),
-        .M_AXI_DP_ARVALID(microblaze_0_axi_dp_ARVALID),
-        .M_AXI_DP_AWADDR(microblaze_0_axi_dp_AWADDR),
-        .M_AXI_DP_AWPROT(microblaze_0_axi_dp_AWPROT),
-        .M_AXI_DP_AWREADY(microblaze_0_axi_dp_AWREADY),
-        .M_AXI_DP_AWVALID(microblaze_0_axi_dp_AWVALID),
-        .M_AXI_DP_BREADY(microblaze_0_axi_dp_BREADY),
-        .M_AXI_DP_BRESP(microblaze_0_axi_dp_BRESP),
-        .M_AXI_DP_BVALID(microblaze_0_axi_dp_BVALID),
-        .M_AXI_DP_RDATA(microblaze_0_axi_dp_RDATA),
-        .M_AXI_DP_RREADY(microblaze_0_axi_dp_RREADY),
-        .M_AXI_DP_RRESP(microblaze_0_axi_dp_RRESP),
-        .M_AXI_DP_RVALID(microblaze_0_axi_dp_RVALID),
-        .M_AXI_DP_WDATA(microblaze_0_axi_dp_WDATA),
-        .M_AXI_DP_WREADY(microblaze_0_axi_dp_WREADY),
-        .M_AXI_DP_WSTRB(microblaze_0_axi_dp_WSTRB),
-        .M_AXI_DP_WVALID(microblaze_0_axi_dp_WVALID),
+        .Interrupt(1'b0),
+        .Interrupt_Address({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .M_AXI_DP_ARADDR(microblaze_0_M_AXI_DP_ARADDR),
+        .M_AXI_DP_ARPROT(microblaze_0_M_AXI_DP_ARPROT),
+        .M_AXI_DP_ARREADY(microblaze_0_M_AXI_DP_ARREADY),
+        .M_AXI_DP_ARVALID(microblaze_0_M_AXI_DP_ARVALID),
+        .M_AXI_DP_AWADDR(microblaze_0_M_AXI_DP_AWADDR),
+        .M_AXI_DP_AWPROT(microblaze_0_M_AXI_DP_AWPROT),
+        .M_AXI_DP_AWREADY(microblaze_0_M_AXI_DP_AWREADY),
+        .M_AXI_DP_AWVALID(microblaze_0_M_AXI_DP_AWVALID),
+        .M_AXI_DP_BREADY(microblaze_0_M_AXI_DP_BREADY),
+        .M_AXI_DP_BRESP(microblaze_0_M_AXI_DP_BRESP),
+        .M_AXI_DP_BVALID(microblaze_0_M_AXI_DP_BVALID),
+        .M_AXI_DP_RDATA(microblaze_0_M_AXI_DP_RDATA),
+        .M_AXI_DP_RREADY(microblaze_0_M_AXI_DP_RREADY),
+        .M_AXI_DP_RRESP(microblaze_0_M_AXI_DP_RRESP),
+        .M_AXI_DP_RVALID(microblaze_0_M_AXI_DP_RVALID),
+        .M_AXI_DP_WDATA(microblaze_0_M_AXI_DP_WDATA),
+        .M_AXI_DP_WREADY(microblaze_0_M_AXI_DP_WREADY),
+        .M_AXI_DP_WSTRB(microblaze_0_M_AXI_DP_WSTRB),
+        .M_AXI_DP_WVALID(microblaze_0_M_AXI_DP_WVALID),
         .Read_Strobe(microblaze_0_dlmb_1_READSTROBE),
         .Reset(rst_clk_wiz_1_100M_mb_reset),
         .Write_Strobe(microblaze_0_dlmb_1_WRITESTROBE));
   design_1_microblaze_0_axi_intc_0 microblaze_0_axi_intc
-       (.interrupt_address(microblaze_0_interrupt_ADDRESS),
-        .intr(microblaze_0_intr),
-        .irq(microblaze_0_interrupt_INTERRUPT),
-        .processor_ack({microblaze_0_interrupt_ACK[0],microblaze_0_interrupt_ACK[1]}),
+       (.intr(microblaze_0_intr),
+        .processor_ack({1'b0,1'b0}),
         .processor_clk(microblaze_0_Clk),
         .processor_rst(rst_clk_wiz_1_100M_mb_reset),
         .s_axi_aclk(microblaze_0_Clk),
@@ -343,25 +341,25 @@ module design_1
         .M02_AXI_wvalid(microblaze_0_axi_periph_M02_AXI_WVALID),
         .S00_ACLK(microblaze_0_Clk),
         .S00_ARESETN(rst_clk_wiz_1_100M_peripheral_aresetn),
-        .S00_AXI_araddr(microblaze_0_axi_dp_ARADDR),
-        .S00_AXI_arprot(microblaze_0_axi_dp_ARPROT),
-        .S00_AXI_arready(microblaze_0_axi_dp_ARREADY),
-        .S00_AXI_arvalid(microblaze_0_axi_dp_ARVALID),
-        .S00_AXI_awaddr(microblaze_0_axi_dp_AWADDR),
-        .S00_AXI_awprot(microblaze_0_axi_dp_AWPROT),
-        .S00_AXI_awready(microblaze_0_axi_dp_AWREADY),
-        .S00_AXI_awvalid(microblaze_0_axi_dp_AWVALID),
-        .S00_AXI_bready(microblaze_0_axi_dp_BREADY),
-        .S00_AXI_bresp(microblaze_0_axi_dp_BRESP),
-        .S00_AXI_bvalid(microblaze_0_axi_dp_BVALID),
-        .S00_AXI_rdata(microblaze_0_axi_dp_RDATA),
-        .S00_AXI_rready(microblaze_0_axi_dp_RREADY),
-        .S00_AXI_rresp(microblaze_0_axi_dp_RRESP),
-        .S00_AXI_rvalid(microblaze_0_axi_dp_RVALID),
-        .S00_AXI_wdata(microblaze_0_axi_dp_WDATA),
-        .S00_AXI_wready(microblaze_0_axi_dp_WREADY),
-        .S00_AXI_wstrb(microblaze_0_axi_dp_WSTRB),
-        .S00_AXI_wvalid(microblaze_0_axi_dp_WVALID));
+        .S00_AXI_araddr(microblaze_0_M_AXI_DP_ARADDR),
+        .S00_AXI_arprot(microblaze_0_M_AXI_DP_ARPROT),
+        .S00_AXI_arready(microblaze_0_M_AXI_DP_ARREADY),
+        .S00_AXI_arvalid(microblaze_0_M_AXI_DP_ARVALID),
+        .S00_AXI_awaddr(microblaze_0_M_AXI_DP_AWADDR),
+        .S00_AXI_awprot(microblaze_0_M_AXI_DP_AWPROT),
+        .S00_AXI_awready(microblaze_0_M_AXI_DP_AWREADY),
+        .S00_AXI_awvalid(microblaze_0_M_AXI_DP_AWVALID),
+        .S00_AXI_bready(microblaze_0_M_AXI_DP_BREADY),
+        .S00_AXI_bresp(microblaze_0_M_AXI_DP_BRESP),
+        .S00_AXI_bvalid(microblaze_0_M_AXI_DP_BVALID),
+        .S00_AXI_rdata(microblaze_0_M_AXI_DP_RDATA),
+        .S00_AXI_rready(microblaze_0_M_AXI_DP_RREADY),
+        .S00_AXI_rresp(microblaze_0_M_AXI_DP_RRESP),
+        .S00_AXI_rvalid(microblaze_0_M_AXI_DP_RVALID),
+        .S00_AXI_wdata(microblaze_0_M_AXI_DP_WDATA),
+        .S00_AXI_wready(microblaze_0_M_AXI_DP_WREADY),
+        .S00_AXI_wstrb(microblaze_0_M_AXI_DP_WSTRB),
+        .S00_AXI_wvalid(microblaze_0_M_AXI_DP_WVALID));
   microblaze_0_local_memory_imp_1K0VQXK microblaze_0_local_memory
        (.DLMB_abus(microblaze_0_dlmb_1_ABUS),
         .DLMB_addrstrobe(microblaze_0_dlmb_1_ADDRSTROBE),
@@ -543,23 +541,23 @@ module design_1_microblaze_0_axi_periph_0
   input S00_ARESETN;
   input [31:0]S00_AXI_araddr;
   input [2:0]S00_AXI_arprot;
-  output [0:0]S00_AXI_arready;
-  input [0:0]S00_AXI_arvalid;
+  output S00_AXI_arready;
+  input S00_AXI_arvalid;
   input [31:0]S00_AXI_awaddr;
   input [2:0]S00_AXI_awprot;
-  output [0:0]S00_AXI_awready;
-  input [0:0]S00_AXI_awvalid;
-  input [0:0]S00_AXI_bready;
+  output S00_AXI_awready;
+  input S00_AXI_awvalid;
+  input S00_AXI_bready;
   output [1:0]S00_AXI_bresp;
-  output [0:0]S00_AXI_bvalid;
+  output S00_AXI_bvalid;
   output [31:0]S00_AXI_rdata;
-  input [0:0]S00_AXI_rready;
+  input S00_AXI_rready;
   output [1:0]S00_AXI_rresp;
-  output [0:0]S00_AXI_rvalid;
+  output S00_AXI_rvalid;
   input [31:0]S00_AXI_wdata;
-  output [0:0]S00_AXI_wready;
+  output S00_AXI_wready;
   input [3:0]S00_AXI_wstrb;
-  input [0:0]S00_AXI_wvalid;
+  input S00_AXI_wvalid;
 
   wire ACLK;
   wire ARESETN;
@@ -616,42 +614,42 @@ module design_1_microblaze_0_axi_periph_0
   wire M02_AXI_wvalid;
   wire [31:0]S00_AXI_araddr;
   wire [2:0]S00_AXI_arprot;
-  wire [0:0]S00_AXI_arready;
-  wire [0:0]S00_AXI_arvalid;
+  wire S00_AXI_arready;
+  wire S00_AXI_arvalid;
   wire [31:0]S00_AXI_awaddr;
   wire [2:0]S00_AXI_awprot;
-  wire [0:0]S00_AXI_awready;
-  wire [0:0]S00_AXI_awvalid;
-  wire [0:0]S00_AXI_bready;
+  wire S00_AXI_awready;
+  wire S00_AXI_awvalid;
+  wire S00_AXI_bready;
   wire [1:0]S00_AXI_bresp;
-  wire [0:0]S00_AXI_bvalid;
+  wire S00_AXI_bvalid;
   wire [31:0]S00_AXI_rdata;
-  wire [0:0]S00_AXI_rready;
+  wire S00_AXI_rready;
   wire [1:0]S00_AXI_rresp;
-  wire [0:0]S00_AXI_rvalid;
+  wire S00_AXI_rvalid;
   wire [31:0]S00_AXI_wdata;
-  wire [0:0]S00_AXI_wready;
+  wire S00_AXI_wready;
   wire [3:0]S00_AXI_wstrb;
-  wire [0:0]S00_AXI_wvalid;
+  wire S00_AXI_wvalid;
   wire [31:0]s00_couplers_to_xbar_ARADDR;
   wire [2:0]s00_couplers_to_xbar_ARPROT;
   wire [0:0]s00_couplers_to_xbar_ARREADY;
-  wire [0:0]s00_couplers_to_xbar_ARVALID;
+  wire s00_couplers_to_xbar_ARVALID;
   wire [31:0]s00_couplers_to_xbar_AWADDR;
   wire [2:0]s00_couplers_to_xbar_AWPROT;
   wire [0:0]s00_couplers_to_xbar_AWREADY;
-  wire [0:0]s00_couplers_to_xbar_AWVALID;
-  wire [0:0]s00_couplers_to_xbar_BREADY;
+  wire s00_couplers_to_xbar_AWVALID;
+  wire s00_couplers_to_xbar_BREADY;
   wire [1:0]s00_couplers_to_xbar_BRESP;
   wire [0:0]s00_couplers_to_xbar_BVALID;
   wire [31:0]s00_couplers_to_xbar_RDATA;
-  wire [0:0]s00_couplers_to_xbar_RREADY;
+  wire s00_couplers_to_xbar_RREADY;
   wire [1:0]s00_couplers_to_xbar_RRESP;
   wire [0:0]s00_couplers_to_xbar_RVALID;
   wire [31:0]s00_couplers_to_xbar_WDATA;
   wire [0:0]s00_couplers_to_xbar_WREADY;
   wire [3:0]s00_couplers_to_xbar_WSTRB;
-  wire [0:0]s00_couplers_to_xbar_WVALID;
+  wire s00_couplers_to_xbar_WVALID;
   wire [31:0]xbar_to_m00_couplers_ARADDR;
   wire xbar_to_m00_couplers_ARREADY;
   wire [0:0]xbar_to_m00_couplers_ARVALID;
@@ -864,7 +862,7 @@ module design_1_microblaze_0_axi_periph_0
         .S_AXI_wready(S00_AXI_wready),
         .S_AXI_wstrb(S00_AXI_wstrb),
         .S_AXI_wvalid(S00_AXI_wvalid));
-  design_1_microblaze_0_axi_periph_imp_xbar_0 xbar
+  design_1_microblaze_0_axi_periph_upgraded_ipi_imp_xbar_0 xbar
        (.aclk(ACLK),
         .aresetn(ARESETN),
         .m_axi_araddr({xbar_to_m02_couplers_ARADDR,xbar_to_m01_couplers_ARADDR,xbar_to_m00_couplers_ARADDR}),
@@ -1331,7 +1329,6 @@ module microblaze_0_local_memory_imp_1K0VQXK
   wire [0:31]microblaze_0_dlmb_cntlr_DIN;
   wire [31:0]microblaze_0_dlmb_cntlr_DOUT;
   wire microblaze_0_dlmb_cntlr_EN;
-  wire microblaze_0_dlmb_cntlr_RST;
   wire [0:3]microblaze_0_dlmb_cntlr_WE;
   wire [0:31]microblaze_0_ilmb_bus_ABUS;
   wire microblaze_0_ilmb_bus_ADDRSTROBE;
@@ -1349,18 +1346,16 @@ module microblaze_0_local_memory_imp_1K0VQXK
   wire [0:31]microblaze_0_ilmb_cntlr_DIN;
   wire [31:0]microblaze_0_ilmb_cntlr_DOUT;
   wire microblaze_0_ilmb_cntlr_EN;
-  wire microblaze_0_ilmb_cntlr_RST;
   wire [0:3]microblaze_0_ilmb_cntlr_WE;
 
   (* BMM_INFO_ADDRESS_SPACE = "byte  0x00000000 32 > design_1 microblaze_0_local_memory/lmb_bram" *) 
   (* KEEP_HIERARCHY = "yes" *) 
-  design_1_dlmb_bram_if_cntlr_0 dlmb_bram_if_cntlr
+  design_1_dlmb_bram_if_cntlr_1 dlmb_bram_if_cntlr
        (.BRAM_Addr_A(microblaze_0_dlmb_cntlr_ADDR),
         .BRAM_Clk_A(microblaze_0_dlmb_cntlr_CLK),
         .BRAM_Din_A({microblaze_0_dlmb_cntlr_DOUT[31],microblaze_0_dlmb_cntlr_DOUT[30],microblaze_0_dlmb_cntlr_DOUT[29],microblaze_0_dlmb_cntlr_DOUT[28],microblaze_0_dlmb_cntlr_DOUT[27],microblaze_0_dlmb_cntlr_DOUT[26],microblaze_0_dlmb_cntlr_DOUT[25],microblaze_0_dlmb_cntlr_DOUT[24],microblaze_0_dlmb_cntlr_DOUT[23],microblaze_0_dlmb_cntlr_DOUT[22],microblaze_0_dlmb_cntlr_DOUT[21],microblaze_0_dlmb_cntlr_DOUT[20],microblaze_0_dlmb_cntlr_DOUT[19],microblaze_0_dlmb_cntlr_DOUT[18],microblaze_0_dlmb_cntlr_DOUT[17],microblaze_0_dlmb_cntlr_DOUT[16],microblaze_0_dlmb_cntlr_DOUT[15],microblaze_0_dlmb_cntlr_DOUT[14],microblaze_0_dlmb_cntlr_DOUT[13],microblaze_0_dlmb_cntlr_DOUT[12],microblaze_0_dlmb_cntlr_DOUT[11],microblaze_0_dlmb_cntlr_DOUT[10],microblaze_0_dlmb_cntlr_DOUT[9],microblaze_0_dlmb_cntlr_DOUT[8],microblaze_0_dlmb_cntlr_DOUT[7],microblaze_0_dlmb_cntlr_DOUT[6],microblaze_0_dlmb_cntlr_DOUT[5],microblaze_0_dlmb_cntlr_DOUT[4],microblaze_0_dlmb_cntlr_DOUT[3],microblaze_0_dlmb_cntlr_DOUT[2],microblaze_0_dlmb_cntlr_DOUT[1],microblaze_0_dlmb_cntlr_DOUT[0]}),
         .BRAM_Dout_A(microblaze_0_dlmb_cntlr_DIN),
         .BRAM_EN_A(microblaze_0_dlmb_cntlr_EN),
-        .BRAM_Rst_A(microblaze_0_dlmb_cntlr_RST),
         .BRAM_WEN_A(microblaze_0_dlmb_cntlr_WE),
         .LMB_ABus(microblaze_0_dlmb_bus_ABUS),
         .LMB_AddrStrobe(microblaze_0_dlmb_bus_ADDRSTROBE),
@@ -1375,7 +1370,7 @@ module microblaze_0_local_memory_imp_1K0VQXK
         .Sl_Ready(microblaze_0_dlmb_bus_READY),
         .Sl_UE(microblaze_0_dlmb_bus_UE),
         .Sl_Wait(microblaze_0_dlmb_bus_WAIT));
-  design_1_dlmb_v10_0 dlmb_v10
+  design_1_dlmb_v10_1 dlmb_v10
        (.LMB_ABus(microblaze_0_dlmb_bus_ABUS),
         .LMB_AddrStrobe(microblaze_0_dlmb_bus_ADDRSTROBE),
         .LMB_BE(microblaze_0_dlmb_bus_BE),
@@ -1400,13 +1395,12 @@ module microblaze_0_local_memory_imp_1K0VQXK
         .Sl_Ready(microblaze_0_dlmb_bus_READY),
         .Sl_UE(microblaze_0_dlmb_bus_UE),
         .Sl_Wait(microblaze_0_dlmb_bus_WAIT));
-  design_1_ilmb_bram_if_cntlr_0 ilmb_bram_if_cntlr
+  design_1_ilmb_bram_if_cntlr_1 ilmb_bram_if_cntlr
        (.BRAM_Addr_A(microblaze_0_ilmb_cntlr_ADDR),
         .BRAM_Clk_A(microblaze_0_ilmb_cntlr_CLK),
         .BRAM_Din_A({microblaze_0_ilmb_cntlr_DOUT[31],microblaze_0_ilmb_cntlr_DOUT[30],microblaze_0_ilmb_cntlr_DOUT[29],microblaze_0_ilmb_cntlr_DOUT[28],microblaze_0_ilmb_cntlr_DOUT[27],microblaze_0_ilmb_cntlr_DOUT[26],microblaze_0_ilmb_cntlr_DOUT[25],microblaze_0_ilmb_cntlr_DOUT[24],microblaze_0_ilmb_cntlr_DOUT[23],microblaze_0_ilmb_cntlr_DOUT[22],microblaze_0_ilmb_cntlr_DOUT[21],microblaze_0_ilmb_cntlr_DOUT[20],microblaze_0_ilmb_cntlr_DOUT[19],microblaze_0_ilmb_cntlr_DOUT[18],microblaze_0_ilmb_cntlr_DOUT[17],microblaze_0_ilmb_cntlr_DOUT[16],microblaze_0_ilmb_cntlr_DOUT[15],microblaze_0_ilmb_cntlr_DOUT[14],microblaze_0_ilmb_cntlr_DOUT[13],microblaze_0_ilmb_cntlr_DOUT[12],microblaze_0_ilmb_cntlr_DOUT[11],microblaze_0_ilmb_cntlr_DOUT[10],microblaze_0_ilmb_cntlr_DOUT[9],microblaze_0_ilmb_cntlr_DOUT[8],microblaze_0_ilmb_cntlr_DOUT[7],microblaze_0_ilmb_cntlr_DOUT[6],microblaze_0_ilmb_cntlr_DOUT[5],microblaze_0_ilmb_cntlr_DOUT[4],microblaze_0_ilmb_cntlr_DOUT[3],microblaze_0_ilmb_cntlr_DOUT[2],microblaze_0_ilmb_cntlr_DOUT[1],microblaze_0_ilmb_cntlr_DOUT[0]}),
         .BRAM_Dout_A(microblaze_0_ilmb_cntlr_DIN),
         .BRAM_EN_A(microblaze_0_ilmb_cntlr_EN),
-        .BRAM_Rst_A(microblaze_0_ilmb_cntlr_RST),
         .BRAM_WEN_A(microblaze_0_ilmb_cntlr_WE),
         .LMB_ABus(microblaze_0_ilmb_bus_ABUS),
         .LMB_AddrStrobe(microblaze_0_ilmb_bus_ADDRSTROBE),
@@ -1421,7 +1415,7 @@ module microblaze_0_local_memory_imp_1K0VQXK
         .Sl_Ready(microblaze_0_ilmb_bus_READY),
         .Sl_UE(microblaze_0_ilmb_bus_UE),
         .Sl_Wait(microblaze_0_ilmb_bus_WAIT));
-  design_1_ilmb_v10_0 ilmb_v10
+  design_1_ilmb_v10_1 ilmb_v10
        (.LMB_ABus(microblaze_0_ilmb_bus_ABUS),
         .LMB_AddrStrobe(microblaze_0_ilmb_bus_ADDRSTROBE),
         .LMB_BE(microblaze_0_ilmb_bus_BE),
@@ -1446,9 +1440,9 @@ module microblaze_0_local_memory_imp_1K0VQXK
         .Sl_Ready(microblaze_0_ilmb_bus_READY),
         .Sl_UE(microblaze_0_ilmb_bus_UE),
         .Sl_Wait(microblaze_0_ilmb_bus_WAIT));
-  design_1_lmb_bram_0 lmb_bram
-       (.addra({microblaze_0_dlmb_cntlr_ADDR[0],microblaze_0_dlmb_cntlr_ADDR[1],microblaze_0_dlmb_cntlr_ADDR[2],microblaze_0_dlmb_cntlr_ADDR[3],microblaze_0_dlmb_cntlr_ADDR[4],microblaze_0_dlmb_cntlr_ADDR[5],microblaze_0_dlmb_cntlr_ADDR[6],microblaze_0_dlmb_cntlr_ADDR[7],microblaze_0_dlmb_cntlr_ADDR[8],microblaze_0_dlmb_cntlr_ADDR[9],microblaze_0_dlmb_cntlr_ADDR[10],microblaze_0_dlmb_cntlr_ADDR[11],microblaze_0_dlmb_cntlr_ADDR[12],microblaze_0_dlmb_cntlr_ADDR[13],microblaze_0_dlmb_cntlr_ADDR[14],microblaze_0_dlmb_cntlr_ADDR[15],microblaze_0_dlmb_cntlr_ADDR[16],microblaze_0_dlmb_cntlr_ADDR[17],microblaze_0_dlmb_cntlr_ADDR[18],microblaze_0_dlmb_cntlr_ADDR[19],microblaze_0_dlmb_cntlr_ADDR[20],microblaze_0_dlmb_cntlr_ADDR[21],microblaze_0_dlmb_cntlr_ADDR[22],microblaze_0_dlmb_cntlr_ADDR[23],microblaze_0_dlmb_cntlr_ADDR[24],microblaze_0_dlmb_cntlr_ADDR[25],microblaze_0_dlmb_cntlr_ADDR[26],microblaze_0_dlmb_cntlr_ADDR[27],microblaze_0_dlmb_cntlr_ADDR[28],microblaze_0_dlmb_cntlr_ADDR[29],microblaze_0_dlmb_cntlr_ADDR[30],microblaze_0_dlmb_cntlr_ADDR[31]}),
-        .addrb({microblaze_0_ilmb_cntlr_ADDR[0],microblaze_0_ilmb_cntlr_ADDR[1],microblaze_0_ilmb_cntlr_ADDR[2],microblaze_0_ilmb_cntlr_ADDR[3],microblaze_0_ilmb_cntlr_ADDR[4],microblaze_0_ilmb_cntlr_ADDR[5],microblaze_0_ilmb_cntlr_ADDR[6],microblaze_0_ilmb_cntlr_ADDR[7],microblaze_0_ilmb_cntlr_ADDR[8],microblaze_0_ilmb_cntlr_ADDR[9],microblaze_0_ilmb_cntlr_ADDR[10],microblaze_0_ilmb_cntlr_ADDR[11],microblaze_0_ilmb_cntlr_ADDR[12],microblaze_0_ilmb_cntlr_ADDR[13],microblaze_0_ilmb_cntlr_ADDR[14],microblaze_0_ilmb_cntlr_ADDR[15],microblaze_0_ilmb_cntlr_ADDR[16],microblaze_0_ilmb_cntlr_ADDR[17],microblaze_0_ilmb_cntlr_ADDR[18],microblaze_0_ilmb_cntlr_ADDR[19],microblaze_0_ilmb_cntlr_ADDR[20],microblaze_0_ilmb_cntlr_ADDR[21],microblaze_0_ilmb_cntlr_ADDR[22],microblaze_0_ilmb_cntlr_ADDR[23],microblaze_0_ilmb_cntlr_ADDR[24],microblaze_0_ilmb_cntlr_ADDR[25],microblaze_0_ilmb_cntlr_ADDR[26],microblaze_0_ilmb_cntlr_ADDR[27],microblaze_0_ilmb_cntlr_ADDR[28],microblaze_0_ilmb_cntlr_ADDR[29],microblaze_0_ilmb_cntlr_ADDR[30],microblaze_0_ilmb_cntlr_ADDR[31]}),
+  design_1_lmb_bram_1 lmb_bram
+       (.addra({microblaze_0_dlmb_cntlr_ADDR[17],microblaze_0_dlmb_cntlr_ADDR[18],microblaze_0_dlmb_cntlr_ADDR[19],microblaze_0_dlmb_cntlr_ADDR[20],microblaze_0_dlmb_cntlr_ADDR[21],microblaze_0_dlmb_cntlr_ADDR[22],microblaze_0_dlmb_cntlr_ADDR[23],microblaze_0_dlmb_cntlr_ADDR[24],microblaze_0_dlmb_cntlr_ADDR[25],microblaze_0_dlmb_cntlr_ADDR[26],microblaze_0_dlmb_cntlr_ADDR[27],microblaze_0_dlmb_cntlr_ADDR[28],microblaze_0_dlmb_cntlr_ADDR[29],microblaze_0_dlmb_cntlr_ADDR[30],microblaze_0_dlmb_cntlr_ADDR[31]}),
+        .addrb({microblaze_0_ilmb_cntlr_ADDR[17],microblaze_0_ilmb_cntlr_ADDR[18],microblaze_0_ilmb_cntlr_ADDR[19],microblaze_0_ilmb_cntlr_ADDR[20],microblaze_0_ilmb_cntlr_ADDR[21],microblaze_0_ilmb_cntlr_ADDR[22],microblaze_0_ilmb_cntlr_ADDR[23],microblaze_0_ilmb_cntlr_ADDR[24],microblaze_0_ilmb_cntlr_ADDR[25],microblaze_0_ilmb_cntlr_ADDR[26],microblaze_0_ilmb_cntlr_ADDR[27],microblaze_0_ilmb_cntlr_ADDR[28],microblaze_0_ilmb_cntlr_ADDR[29],microblaze_0_ilmb_cntlr_ADDR[30],microblaze_0_ilmb_cntlr_ADDR[31]}),
         .clka(microblaze_0_dlmb_cntlr_CLK),
         .clkb(microblaze_0_ilmb_cntlr_CLK),
         .dina({microblaze_0_dlmb_cntlr_DIN[0],microblaze_0_dlmb_cntlr_DIN[1],microblaze_0_dlmb_cntlr_DIN[2],microblaze_0_dlmb_cntlr_DIN[3],microblaze_0_dlmb_cntlr_DIN[4],microblaze_0_dlmb_cntlr_DIN[5],microblaze_0_dlmb_cntlr_DIN[6],microblaze_0_dlmb_cntlr_DIN[7],microblaze_0_dlmb_cntlr_DIN[8],microblaze_0_dlmb_cntlr_DIN[9],microblaze_0_dlmb_cntlr_DIN[10],microblaze_0_dlmb_cntlr_DIN[11],microblaze_0_dlmb_cntlr_DIN[12],microblaze_0_dlmb_cntlr_DIN[13],microblaze_0_dlmb_cntlr_DIN[14],microblaze_0_dlmb_cntlr_DIN[15],microblaze_0_dlmb_cntlr_DIN[16],microblaze_0_dlmb_cntlr_DIN[17],microblaze_0_dlmb_cntlr_DIN[18],microblaze_0_dlmb_cntlr_DIN[19],microblaze_0_dlmb_cntlr_DIN[20],microblaze_0_dlmb_cntlr_DIN[21],microblaze_0_dlmb_cntlr_DIN[22],microblaze_0_dlmb_cntlr_DIN[23],microblaze_0_dlmb_cntlr_DIN[24],microblaze_0_dlmb_cntlr_DIN[25],microblaze_0_dlmb_cntlr_DIN[26],microblaze_0_dlmb_cntlr_DIN[27],microblaze_0_dlmb_cntlr_DIN[28],microblaze_0_dlmb_cntlr_DIN[29],microblaze_0_dlmb_cntlr_DIN[30],microblaze_0_dlmb_cntlr_DIN[31]}),
@@ -1457,10 +1451,8 @@ module microblaze_0_local_memory_imp_1K0VQXK
         .doutb(microblaze_0_ilmb_cntlr_DOUT),
         .ena(microblaze_0_dlmb_cntlr_EN),
         .enb(microblaze_0_ilmb_cntlr_EN),
-        .rsta(microblaze_0_dlmb_cntlr_RST),
-        .rstb(microblaze_0_ilmb_cntlr_RST),
-        .wea({microblaze_0_dlmb_cntlr_WE[0],microblaze_0_dlmb_cntlr_WE[1],microblaze_0_dlmb_cntlr_WE[2],microblaze_0_dlmb_cntlr_WE[3]}),
-        .web({microblaze_0_ilmb_cntlr_WE[0],microblaze_0_ilmb_cntlr_WE[1],microblaze_0_ilmb_cntlr_WE[2],microblaze_0_ilmb_cntlr_WE[3]}));
+        .wea(microblaze_0_dlmb_cntlr_WE[3]),
+        .web(microblaze_0_ilmb_cntlr_WE[3]));
 endmodule
 
 module s00_couplers_imp_1RZP34U
@@ -1510,82 +1502,82 @@ module s00_couplers_imp_1RZP34U
   input M_ARESETN;
   output [31:0]M_AXI_araddr;
   output [2:0]M_AXI_arprot;
-  input [0:0]M_AXI_arready;
-  output [0:0]M_AXI_arvalid;
+  input M_AXI_arready;
+  output M_AXI_arvalid;
   output [31:0]M_AXI_awaddr;
   output [2:0]M_AXI_awprot;
-  input [0:0]M_AXI_awready;
-  output [0:0]M_AXI_awvalid;
-  output [0:0]M_AXI_bready;
+  input M_AXI_awready;
+  output M_AXI_awvalid;
+  output M_AXI_bready;
   input [1:0]M_AXI_bresp;
-  input [0:0]M_AXI_bvalid;
+  input M_AXI_bvalid;
   input [31:0]M_AXI_rdata;
-  output [0:0]M_AXI_rready;
+  output M_AXI_rready;
   input [1:0]M_AXI_rresp;
-  input [0:0]M_AXI_rvalid;
+  input M_AXI_rvalid;
   output [31:0]M_AXI_wdata;
-  input [0:0]M_AXI_wready;
+  input M_AXI_wready;
   output [3:0]M_AXI_wstrb;
-  output [0:0]M_AXI_wvalid;
+  output M_AXI_wvalid;
   input S_ACLK;
   input S_ARESETN;
   input [31:0]S_AXI_araddr;
   input [2:0]S_AXI_arprot;
-  output [0:0]S_AXI_arready;
-  input [0:0]S_AXI_arvalid;
+  output S_AXI_arready;
+  input S_AXI_arvalid;
   input [31:0]S_AXI_awaddr;
   input [2:0]S_AXI_awprot;
-  output [0:0]S_AXI_awready;
-  input [0:0]S_AXI_awvalid;
-  input [0:0]S_AXI_bready;
+  output S_AXI_awready;
+  input S_AXI_awvalid;
+  input S_AXI_bready;
   output [1:0]S_AXI_bresp;
-  output [0:0]S_AXI_bvalid;
+  output S_AXI_bvalid;
   output [31:0]S_AXI_rdata;
-  input [0:0]S_AXI_rready;
+  input S_AXI_rready;
   output [1:0]S_AXI_rresp;
-  output [0:0]S_AXI_rvalid;
+  output S_AXI_rvalid;
   input [31:0]S_AXI_wdata;
-  output [0:0]S_AXI_wready;
+  output S_AXI_wready;
   input [3:0]S_AXI_wstrb;
-  input [0:0]S_AXI_wvalid;
+  input S_AXI_wvalid;
 
   wire [31:0]M_AXI_araddr;
   wire [2:0]M_AXI_arprot;
-  wire [0:0]M_AXI_arvalid;
+  wire M_AXI_arvalid;
   wire [31:0]M_AXI_awaddr;
   wire [2:0]M_AXI_awprot;
-  wire [0:0]M_AXI_awvalid;
-  wire [0:0]M_AXI_bready;
-  wire [0:0]M_AXI_rready;
+  wire M_AXI_awvalid;
+  wire M_AXI_bready;
+  wire M_AXI_rready;
   wire [31:0]M_AXI_wdata;
   wire [3:0]M_AXI_wstrb;
-  wire [0:0]M_AXI_wvalid;
-  wire [0:0]S_AXI_arready;
-  wire [0:0]S_AXI_awready;
+  wire M_AXI_wvalid;
+  wire S_AXI_arready;
+  wire S_AXI_awready;
   wire [1:0]S_AXI_bresp;
-  wire [0:0]S_AXI_bvalid;
+  wire S_AXI_bvalid;
   wire [31:0]S_AXI_rdata;
   wire [1:0]S_AXI_rresp;
-  wire [0:0]S_AXI_rvalid;
-  wire [0:0]S_AXI_wready;
+  wire S_AXI_rvalid;
+  wire S_AXI_wready;
 
   assign M_AXI_araddr = S_AXI_araddr[31:0];
   assign M_AXI_arprot = S_AXI_arprot[2:0];
-  assign M_AXI_arvalid = S_AXI_arvalid[0];
+  assign M_AXI_arvalid = S_AXI_arvalid;
   assign M_AXI_awaddr = S_AXI_awaddr[31:0];
   assign M_AXI_awprot = S_AXI_awprot[2:0];
-  assign M_AXI_awvalid = S_AXI_awvalid[0];
-  assign M_AXI_bready = S_AXI_bready[0];
-  assign M_AXI_rready = S_AXI_rready[0];
+  assign M_AXI_awvalid = S_AXI_awvalid;
+  assign M_AXI_bready = S_AXI_bready;
+  assign M_AXI_rready = S_AXI_rready;
   assign M_AXI_wdata = S_AXI_wdata[31:0];
   assign M_AXI_wstrb = S_AXI_wstrb[3:0];
-  assign M_AXI_wvalid = S_AXI_wvalid[0];
-  assign S_AXI_arready = M_AXI_arready[0];
-  assign S_AXI_awready = M_AXI_awready[0];
+  assign M_AXI_wvalid = S_AXI_wvalid;
+  assign S_AXI_arready = M_AXI_arready;
+  assign S_AXI_awready = M_AXI_awready;
   assign S_AXI_bresp = M_AXI_bresp[1:0];
-  assign S_AXI_bvalid = M_AXI_bvalid[0];
+  assign S_AXI_bvalid = M_AXI_bvalid;
   assign S_AXI_rdata = M_AXI_rdata[31:0];
   assign S_AXI_rresp = M_AXI_rresp[1:0];
-  assign S_AXI_rvalid = M_AXI_rvalid[0];
-  assign S_AXI_wready = M_AXI_wready[0];
+  assign S_AXI_rvalid = M_AXI_rvalid;
+  assign S_AXI_wready = M_AXI_wready;
 endmodule

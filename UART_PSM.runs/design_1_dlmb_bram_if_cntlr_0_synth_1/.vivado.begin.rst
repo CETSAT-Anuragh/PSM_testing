@@ -1,5 +1,0 @@
-<?xml version="1.0"?>
-<ProcessHandle Version="1" Minor="0">
-    <Process Command="vivado" Owner="anuragh-haridas" Host="anuragh-haridas-LOQ-15IRX9" Pid="203320" HostCore="20" HostMemory="16074064">
-    </Process>
-</ProcessHandle>

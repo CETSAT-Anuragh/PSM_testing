@@ -2,7 +2,7 @@
 // Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2024.2 (lin64) Build 5239630 Fri Nov 08 22:34:34 MST 2024
-// Date        : Sat Sep 20 22:32:06 2025
+// Date        : Tue Mar 17 13:29:03 2026
 // Host        : anuragh-haridas-LOQ-15IRX9 running 64-bit Ubuntu 24.04.1 LTS
 // Command     : write_verilog -force -mode funcsim
 //               /home/anuragh-haridas/Projects/UART_PSM/UART_PSM.gen/sources_1/bd/design_1/ip/design_1_axi_uartlite_0_0/design_1_axi_uartlite_0_0_sim_netlist.v
@@ -38,10 +38,10 @@ module design_1_axi_uartlite_0_0
     s_axi_rready,
     rx,
     tx);
-  (* x_interface_info = "xilinx.com:signal:clock:1.0 ACLK CLK" *) (* x_interface_mode = "slave ACLK" *) (* x_interface_parameter = "XIL_INTERFACENAME ACLK, ASSOCIATED_BUSIF S_AXI, ASSOCIATED_RESET s_axi_aresetn, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN /clk_wiz_1_clk_out1, INSERT_VIP 0" *) input s_axi_aclk;
+  (* x_interface_info = "xilinx.com:signal:clock:1.0 ACLK CLK" *) (* x_interface_mode = "slave ACLK" *) (* x_interface_parameter = "XIL_INTERFACENAME ACLK, ASSOCIATED_BUSIF S_AXI, ASSOCIATED_RESET s_axi_aresetn, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_1_0_clk_out1, INSERT_VIP 0" *) input s_axi_aclk;
   (* x_interface_info = "xilinx.com:signal:reset:1.0 ARESETN RST" *) (* x_interface_mode = "slave ARESETN" *) (* x_interface_parameter = "XIL_INTERFACENAME ARESETN, POLARITY ACTIVE_LOW, INSERT_VIP 0" *) input s_axi_aresetn;
   (* x_interface_info = "xilinx.com:signal:interrupt:1.0 INTERRUPT INTERRUPT" *) (* x_interface_mode = "master INTERRUPT" *) (* x_interface_parameter = "XIL_INTERFACENAME INTERRUPT, SENSITIVITY EDGE_RISING, PortWidth 1" *) output interrupt;
-  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S_AXI AWADDR" *) (* x_interface_mode = "slave S_AXI" *) (* x_interface_parameter = "XIL_INTERFACENAME S_AXI, DATA_WIDTH 32, PROTOCOL AXI4LITE, FREQ_HZ 100000000, ID_WIDTH 0, ADDR_WIDTH 4, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 0, HAS_LOCK 0, HAS_PROT 0, HAS_CACHE 0, HAS_QOS 0, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 0, NUM_READ_OUTSTANDING 2, NUM_WRITE_OUTSTANDING 2, MAX_BURST_LENGTH 1, PHASE 0.0, CLK_DOMAIN /clk_wiz_1_clk_out1, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *) input [3:0]s_axi_awaddr;
+  (* x_interface_info = "xilinx.com:interface:aximm:1.0 S_AXI AWADDR" *) (* x_interface_mode = "slave S_AXI" *) (* x_interface_parameter = "XIL_INTERFACENAME S_AXI, DATA_WIDTH 32, PROTOCOL AXI4LITE, FREQ_HZ 100000000, ID_WIDTH 0, ADDR_WIDTH 4, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 0, HAS_LOCK 0, HAS_PROT 0, HAS_CACHE 0, HAS_QOS 0, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 0, NUM_READ_OUTSTANDING 2, NUM_WRITE_OUTSTANDING 2, MAX_BURST_LENGTH 1, PHASE 0.0, CLK_DOMAIN design_1_clk_wiz_1_0_clk_out1, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *) input [3:0]s_axi_awaddr;
   (* x_interface_info = "xilinx.com:interface:aximm:1.0 S_AXI AWVALID" *) input s_axi_awvalid;
   (* x_interface_info = "xilinx.com:interface:aximm:1.0 S_AXI AWREADY" *) output s_axi_awready;
   (* x_interface_info = "xilinx.com:interface:aximm:1.0 S_AXI WDATA" *) input [31:0]s_axi_wdata;
@@ -63,8 +63,7 @@ module design_1_axi_uartlite_0_0
 
   wire \<const0> ;
   wire interrupt;
-  (* RTL_KEEP = "yes" *) (* x_interface_info = "xilinx.com:interface:uart:1.0 UART RxD" *) (* x_interface_mode = "master UART" *) 
-  (* x_interface_parameter = "XIL_INTERFACENAME UART, BOARD.ASSOCIATED_PARAM UARTLITE_BOARD_INTERFACE" *) wire rx;
+  wire rx;
   wire s_axi_aclk;
   wire [3:0]s_axi_araddr;
   wire s_axi_aresetn;
@@ -2862,9 +2861,9 @@ endmodule
 (* ORIG_REF_NAME = "uartlite_core" *) 
 module design_1_axi_uartlite_0_0_uartlite_core
    (bus2ip_reset,
-    tx,
     rx_Buffer_Full,
     tx_Buffer_Full,
+    tx,
     interrupt,
     status_reg,
     enable_interrupts,
@@ -2887,9 +2886,9 @@ module design_1_axi_uartlite_0_0_uartlite_core
     rx,
     s_axi_wdata);
   output bus2ip_reset;
-  output tx;
   output rx_Buffer_Full;
   output tx_Buffer_Full;
+  output tx;
   output interrupt;
   output [1:0]status_reg;
   output enable_interrupts;
@@ -3571,8 +3570,8 @@ endmodule
 
 (* ORIG_REF_NAME = "uartlite_tx" *) 
 module design_1_axi_uartlite_0_0_uartlite_tx
-   (tx,
-    FIFO_Full_reg,
+   (FIFO_Full_reg,
+    tx,
     Q,
     Interrupt0,
     s_axi_aclk,
@@ -3589,8 +3588,8 @@ module design_1_axi_uartlite_0_0_uartlite_tx
     \INFERRED_GEN.cnt_i_reg[0] ,
     s_axi_aresetn,
     s_axi_wdata);
-  output tx;
   output FIFO_Full_reg;
+  output tx;
   output [0:0]Q;
   output Interrupt0;
   input s_axi_aclk;
@@ -3641,7 +3640,7 @@ module design_1_axi_uartlite_0_0_uartlite_tx
   wire s_axi_aresetn;
   wire [7:0]s_axi_wdata;
   wire serial_Data;
-  (* RTL_KEEP = "yes" *) wire tx;
+  wire tx;
   wire tx_Buffer_Empty_Pre;
   wire tx_DataBits;
   wire tx_DataBits0;
@@ -3680,7 +3679,6 @@ module design_1_axi_uartlite_0_0_uartlite_tx
         .I1(serial_Data),
         .I2(tx_Start),
         .O(TX0));
-  (* KEEP = "yes" *) 
   FDSE TX_reg
        (.C(s_axi_aclk),
         .CE(1'b1),

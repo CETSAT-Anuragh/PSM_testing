@@ -56,6 +56,7 @@ if {$::dispatch::connected} {
 }
 
 OPTRACE "design_1_rst_clk_wiz_1_100M_0_synth_1" START { ROLLUP_AUTO }
+set_param ced.repoPaths /tools/Xilinx/Vivado/2024.2/data/xhub/boards/XilinxBoardStore/ced_store/Vivado_example_project
 set_param project.vivado.isBlockSynthRun true
 set_msg_config -msgmgr_mode ooc_run
 OPTRACE "Creating in-memory project" START { }

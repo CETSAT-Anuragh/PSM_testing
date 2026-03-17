@@ -1,6 +1,6 @@
-#line 1 "../UART_PSM/hw/sdt/system-top.dts"
+#line 1 "../.rigel_lopper_temp_platform/design_1_wrapper/hw/sdt/system-top.dts"
 /dts-v1/;
-#line 1 "../UART_PSM/hw/sdt/pl.dtsi"
+#line 1 "../.rigel_lopper_temp_platform/design_1_wrapper/hw/sdt/pl.dtsi"
 / {
 	cpus_microblaze_0: cpus_microblaze@0 {
 		#cpu-mask-cells = <1>;
@@ -18,7 +18,7 @@
 			xlnx,dynamic-bus-sizing = <0>;
 			xlnx,rable = <0>;
 			xlnx,temporal-depth = <0>;
-			xlnx,use-interrupt = <2>;
+			xlnx,use-interrupt = <0>;
 			xlnx,optimization = <0>;
 			xlnx,ip-axi-mon = <0>;
 			xlnx,ip-name = "microblaze";
@@ -40,7 +40,7 @@
 			xlnx,dc-axi-mon = <0>;
 			xlnx,debug-trace-async-reset = <0>;
 			xlnx,trace = <0>;
-			xlnx,part = "xc7a35tcpg236-1";
+			xlnx,part = "xc7a200tfbg484-1";
 			i-cache-baseaddr = <0x0>;
 			xlnx,use-config-reset = <0>;
 			xlnx,pvr = <0>;
@@ -89,8 +89,8 @@
 			xlnx,use-barrel = <0>;
 			xlnx,reset-msr-bip = <0>;
 			xlnx,allow-dcache-wr = <1>;
-			xlnx,debug-external-trace = <0>;
 			xlnx,addr-size = <32>;
+			xlnx,debug-external-trace = <0>;
 			xlnx,piaddr-size = <32>;
 			i-cache-highaddr = <0x3fffffff>;
 			xlnx,num-sync-ff-clk-debug = <2>;
@@ -128,7 +128,6 @@
 			xlnx,lockstep-slave = <0>;
 			xlnx,use-ext-nm-brk = <0>;
 			xlnx,instr-size = <32>;
-			interrupt-handle = <&microblaze_0_axi_intc>;
 			xlnx,icache-always-used = <1>;
 			xlnx,i-lmb = <1>;
 			xlnx,mmu-dtlb-size = <4>;
@@ -178,51 +177,10 @@
 		compatible = "simple-bus";
 		#address-cells = <1>;
 		#size-cells = <1>;
-		microblaze_0_axi_intc: interrupt-controller@41200000 {
-			#interrupt-cells = <2>;
-			xlnx,sense-of-irq-edge-type = "Rising";
-			xlnx,edk-special = "INTR_CTRL";
-			xlnx,kind-of-intr = <0x3>;
-			xlnx,kind-of-edge = <0xffffffff>;
-			xlnx,irq-is-level = <1>;
-			xlnx,has-ivr = <1>;
-			compatible = "xlnx,axi-intc-4.1" , "xlnx,xps-intc-1.00.a";
-			xlnx,disable-synchronizers = <1>;
-			xlnx,kind-of-lvl = <0xffffffff>;
-			xlnx,ivar-reset-value = <0x10>;
-			xlnx,irq-active = <0x1>;
-			xlnx,rable = <0>;
-			xlnx,en-cascade-mode = <0>;
-			xlnx,ip-name = "axi_intc";
-			xlnx,has-ilr = <0>;
-			reg = <0x41200000 0x10000>;
-			xlnx,addr-width = <0x20>;
-			xlnx,s-axi-aclk-freq-mhz = <100>;
-			xlnx,num-sw-intr = <0>;
-			xlnx,irq-connection = <0>;
-			xlnx,num-intr-inputs = <0x2>;
-			xlnx,has-sie = <1>;
-			xlnx,enable-async = <0>;
-			xlnx,has-cie = <1>;
-			xlnx,num-sync-ff = <2>;
-			xlnx,edk-iptype = "PERIPHERAL";
-			xlnx,mb-clk-not-connected = <1>;
-			xlnx,has-ipr = <1>;
-			xlnx,sense-of-irq-level-type = "Active_High";
-			xlnx,cascade-master = <0>;
-			xlnx,processor-clk-freq-mhz = <100>;
-			status = "okay";
-			xlnx,is-fast = <0x1>;
-			xlnx,has-fast = <1>;
-			xlnx,ivar-rst-val = <0x10>;
-			interrupt-controller;
-			xlnx,async-intr = <0xffffffff>;
-			xlnx,name = "microblaze_0_axi_intc";
-		};
 		axi_uartlite_0: serial@40600000 {
 			compatible = "xlnx,axi-uartlite-2.0" , "xlnx,xps-uartlite-1.00.a";
 			clock-frequency = <100000000>;
-			xlnx,uartlite-board-interface = "usb_uart";
+			xlnx,uartlite-board-interface = "Custom";
 			xlnx,s-axi-aclk-freq-hz-d = <100>;
 			xlnx,rable = <0>;
 			xlnx,ip-name = "axi_uartlite";
@@ -234,7 +192,6 @@
 			xlnx,edk-iptype = "PERIPHERAL";
 			xlnx,odd-parity = <0>;
 			status = "okay";
-			xlnx,use-board-flow;
 			xlnx,name = "axi_uartlite_0";
 			xlnx,data-bits = <8>;
 			xlnx,parity = "No_Parity";
@@ -274,7 +231,7 @@
 			xlnx,arbitration = <0>;
 			xlnx,num-lmb = <1>;
 			xlnx,mask4 = <0x800000>;
-			reg = <0x00000000 0x20000>;
+			reg = <0x00000000 0x10000>;
 			xlnx,s-axi-ctrl-addr-width = <32>;
 			xlnx,mask5 = <0x800000>;
 			xlnx,ecc-status-registers = <0>;
@@ -309,7 +266,7 @@
 			xlnx,arbitration = <0>;
 			xlnx,num-lmb = <1>;
 			xlnx,mask4 = <0x800000>;
-			reg = <0x00000000 0x20000>;
+			reg = <0x00000000 0x10000>;
 			xlnx,s-axi-ctrl-addr-width = <32>;
 			xlnx,mask5 = <0x800000>;
 			xlnx,ecc-status-registers = <0>;
@@ -329,11 +286,9 @@
 		};
 	};
 };
-#line 3 "../UART_PSM/hw/sdt/system-top.dts"
+#line 3 "../.rigel_lopper_temp_platform/design_1_wrapper/hw/sdt/system-top.dts"
 / {
-	board = "basys3";
-	compatible = "xlnx,basys3";
-	device_id = "7a35t";
+	device_id = "7a200t";
 	#address-cells = <1>;
 	#size-cells = <1>;
 	slrcount = <1>;
@@ -343,7 +298,7 @@
 		xlnx,ip-name = "lmb_bram_if_cntlr";
 		device_type = "memory";
 		memory_type = "memory";
-		reg = <0x00000000 0x20000>;
+		reg = <0x00000000 0x10000>;
 	};
 	chosen {
 		stdout-path = "serial0:9600n8";
@@ -353,11 +308,10 @@
 		serial1 = &axi_uartlite_1;
 	};
 	cpus_microblaze_0: cpus_microblaze@0 {
-		address-map = <0x00000000 &microblaze_0_local_memory_dlmb_bram_if_cntlr_memory 0x00000000 0x20000>,
-			      <0x00000000 &microblaze_0_local_memory_dlmb_bram_if_cntlr 0x00000000 0x20000>,
+		address-map = <0x00000000 &microblaze_0_local_memory_dlmb_bram_if_cntlr_memory 0x00000000 0x10000>,
+			      <0x00000000 &microblaze_0_local_memory_dlmb_bram_if_cntlr 0x00000000 0x10000>,
 			      <0x40600000 &axi_uartlite_0 0x40600000 0x10000>,
-			      <0x40610000 &axi_uartlite_1 0x40610000 0x10000>,
-			      <0x41200000 &microblaze_0_axi_intc 0x41200000 0x10000>;
+			      <0x40610000 &axi_uartlite_1 0x40610000 0x10000>;
 		#ranges-address-cells = <0x1>;
 		#ranges-size-cells = <0x1>;
 	};
